@@ -822,7 +822,7 @@ document.addEventListener('keydown',e=>{
    it finds, stopping at the first missing letter. IMGS only needs the first file name
    (it sets the prefix, e.g. p2 or p0, and any ?v= version tag). */
 function buildGallery(pid){
-  return (IMGS[pid]||[]).length?'<div id="proj-gallery" class="img-gallery c1" style="display:none"></div>':'';
+  return (IMGS[pid]||[]).length?'<div id="proj-gallery"></div>':'';
 }
 function loadGallery(pid){
   const box=document.getElementById('proj-gallery');if(!box)return;
@@ -831,63 +831,69 @@ function loadGallery(pid){
   const letters='abcdefghijklmnopqrstuvwxyz', found=[], BATCH=6;
   const alive=()=>box===document.getElementById('proj-gallery');
   const probe=f=>new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src='images/'+f;});
-  const add=f=>{                       // show a tile as soon as its image has loaded
-    found.push('images/'+f);const i=found.length-1;
-    const t=document.createElement('div');t.className='gimg';t.onclick=()=>lbOpen(found.slice(),i);
-    t.innerHTML='<img src="images/'+f+'" alt="Photo '+(i+1)+'">';
-    box.appendChild(t);box.style.display='';
-    box.className='img-gallery '+(found.length>=3?'c3':found.length===2?'c2':'c1');
-  };
   (async()=>{
     for(let i=0;i<letters.length;i+=BATCH){
       const names=letters.slice(i,i+BATCH).split('').map(c=>prefix+'_'+c+'.jpg'+q);
-      const checks=names.map(probe);  // checked in parallel, shown in order
-      for(let k=0;k<names.length;k++){
-        const ok=await checks[k];
-        if(!alive())return;
-        if(!ok){if(!found.length)box.remove();return;}
-        add(names[k]);
-      }
+      const ok=await Promise.all(names.map(probe));   // checked in parallel
+      if(!alive())return;
+      const miss=ok.indexOf(false);
+      found.push(...names.slice(0,miss<0?names.length:miss));
+      if(miss>=0)break;
     }
+    if(!found.length){box.remove();return;}
+    const srcs=JSON.stringify(found.map(f=>'images/'+f));
+    const cls=found.length>=3?'c3':found.length===2?'c2':'c1';
+    box.outerHTML='<div class="img-gallery '+cls+'">'+found.map((f,i)=>   // all tiles appear together
+      '<div class="gimg" onclick=\'lbOpen('+srcs+','+i+')\'><img src="images/'+f+'" alt="Photo '+(i+1)+'"></div>'
+    ).join('')+'</div>';
   })();
 }
 
-/* VIDEO SECTION */
+/* VIDEO SECTION
+   YouTube videos come from the VIDS list (they can't be detected from a folder).
+   Local videos are found automatically: the page tries videos/<prefix>_a.mp4, _b.mp4, _c.mp4 ...
+   (same prefix as the project's images, e.g. p2 or p0) and shows a tile for each one that exists,
+   in order, as soon as it is found. If a project has no videos, the section is hidden. */
+function ytTile(v){
+  return '<div class="video-wrap"><iframe loading="lazy" src="https://www.youtube.com/embed/'+v.id+'?rel=0" '
+    +'title="'+(v.label||'Video')+'" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>';
+}
+function localTile(src){return '<div class="video-wrap"><video controls preload="metadata" src="'+src+'"></video></div>';}
 function buildVideos(pid){
   const vids=VIDS[pid]||[];
-
-  // No videos configured — show helpful placeholder
-  if(!vids.length){
-    return '<div class="video-section">'
-      +'<div class="video-section-ttl">Videos</div>'
-      +'<div class="video-add-note">'
-      +'<div class="video-add-note-icon">🎬</div>'
-      +'<div class="video-add-note-text">'
-      +'<strong>Add a video for this project</strong>'
-      +'Open <code>index.html</code> and find the <code>VIDS</code> object. '
-      +'For YouTube add <code>{ type: \'youtube\', id: \'VIDEO_ID\' }</code>. '
-      +'For a local file upload to <code>/videos/</code> and add <code>{ type: \'local\', src: \'videos/filename.mp4\' }</code>.'
-      +'</div></div></div>';
-  }
-
-  // Build video embeds
-  const cls=vids.length>1?'v2':'v1';
-  const items=vids.map(v=>{
-    let inner='';
-    if(v.type==='youtube'){
-      // Lazy-load YouTube via srcdoc to avoid autoplay/privacy issues
-      inner='<iframe loading="lazy" src="https://www.youtube.com/embed/'+v.id+'?rel=0" '
-        +'title="'+(v.label||'Video')+'" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>';
-    } else if(v.type==='local'){
-      inner='<video controls preload="metadata" src="'+v.src+'"></video>';
-    }
-    return '<div class="video-wrap">'+inner+'</div>';
-  }).join('');
-
-  return '<div class="video-section">'
+  const items=vids.map(v=>v.type==='youtube'?ytTile(v):v.type==='local'?localTile(v.src):'').filter(Boolean);
+  return '<div class="video-section" id="proj-videos-sec"'+(items.length?'':' style="display:none"')+'>'
     +'<div class="video-section-ttl">Videos</div>'
-    +'<div class="video-grid '+cls+'">'+items+'</div>'
+    +'<div class="video-grid '+(items.length>1?'v2':'v1')+'" id="proj-videos">'+items.join('')+'</div>'
     +'</div>';
+}
+function loadVideos(pid){
+  const sec=document.getElementById('proj-videos-sec'),grid=document.getElementById('proj-videos');if(!grid)return;
+  const m=((IMGS[pid]||[])[0]||'').match(/^(.*)_[a-z]\.jpg/);
+  const prefix=m?m[1]:'p'+pid;
+  const listed=(VIDS[pid]||[]).filter(v=>v.type==='local').map(v=>v.src);
+  const letters='abcdefghijklmnopqrstuvwxyz', BATCH=4;
+  const alive=()=>grid===document.getElementById('proj-videos');
+  const probe=src=>new Promise(r=>{const v=document.createElement('video');v.preload='metadata';
+    v.onloadedmetadata=()=>{r(true);v.removeAttribute('src');v.load();};v.onerror=()=>r(false);v.src=src;});
+  const add=src=>{                     // show a tile as soon as the video is found
+    if(listed.includes(src))return;
+    grid.insertAdjacentHTML('beforeend',localTile(src));
+    grid.className='video-grid '+(grid.children.length>1?'v2':'v1');
+    sec.style.display='';
+  };
+  (async()=>{
+    for(let i=0;i<letters.length;i+=BATCH){
+      const srcs=letters.slice(i,i+BATCH).split('').map(c=>'videos/'+prefix+'_'+c+'.mp4');
+      const checks=srcs.map(probe);
+      for(let k=0;k<srcs.length;k++){
+        const ok=await checks[k];
+        if(!alive())return;
+        if(!ok)return;
+        add(srcs[k]);
+      }
+    }
+  })();
 }
 
 /* CARDS */
@@ -1033,6 +1039,7 @@ function showProject(id){
     +'</div>';
   showPage('project');window.scrollTo(0,0);
   loadGallery(id);
+  loadVideos(id);
   if((MODELS[id]||[]).length)mountModel(id,0);
 }
 

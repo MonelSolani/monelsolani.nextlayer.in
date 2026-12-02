@@ -380,7 +380,7 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="hero-content">
       <div class="hero-badge"><span class="hero-dot"></span>Open to opportunities</div>
       <h1>Monel Solani</h1>
-      <p>Mechanical design engineer taking autonomous robots from concepts to deployed hardware - from competition robots on FIRST robotics fields to industrial robots running on warehouse and factory floors.</p>
+      <p>Mechanical engineer taking autonomous robots from concepts to deployed hardware - from competition robots on FIRST robotics fields to industrial robots running on warehouse and factory floors.</p>
       <div class="hero-btns">
         <button class="btn-primary"   onclick="navToFilter('all')">View Projects</button>
         <button class="btn-secondary" onclick="navTo('contact')">Get in Touch</button>
@@ -402,7 +402,7 @@ footer a{color:var(--accent);text-decoration:none}
       <div class="about-grid">
         <div>
           <div class="about-photo">
-            <img src="images/profile.jpg" alt="Monel Solani" onerror="this.style.display='none'"/>
+            <img src="images/profile.jpg" alt="Monel Solani" style="cursor:zoom-in" onclick="lbOpen(['images/profile.jpg'],0)" onerror="this.style.display='none'"/>
           </div>
         </div>
         <div class="about-info">
@@ -416,8 +416,8 @@ footer a{color:var(--accent);text-decoration:none}
             <div class="info-item"><div class="info-lbl">Patent Status</div><div class="info-val">2 Applications Published</div></div>
           </div>
           <div class="skills-box">
-            <div class="skills-ttl">CAD &amp; Simulation</div>
-            <div class="chips"><span class="chip hl">SolidWorks (CSWA, CSWP)</span><span class="chip hl">Fusion 360</span><span class="chip">AutoCAD</span><span class="chip">Ansys FEA</span><span class="chip">Ansys Fluent (CFD)</span></div>
+            <div class="skills-ttl">CAD &amp; Analysis</div>
+            <div class="chips"><span class="chip hl">SolidWorks (CSWA, CSWP)</span><span class="chip">SolidWorks CAM</span><span class="chip hl">Fusion 360</span><span class="chip">Fusion 360 CAM</span><span class="chip">AutoCAD</span><span class="chip">Ansys FEA</span><span class="chip">Ansys Fluent (CFD)</span><span class="chip">MATLAB</span></div>
             <div class="skills-ttl">Design &amp; Build</div>
             <div class="chips"><span class="chip hl">DFM / DFA</span><span class="chip hl">GD&amp;T (ASME Y14.5)</span><span class="chip hl">Kinematic &amp; Linkage Optimization</span><span class="chip hl">Drivetrain Dynamics &amp; Stability Analysis</span><span class="chip">Compliant / Flexure Mechanisms</span><span class="chip">Multibody Motion Analysis</span><span class="chip">ISO Compliance</span><span class="chip">3D Printing</span><span class="chip">Pneumatics &amp; Hydraulics</span></div>
           </div>
@@ -456,7 +456,7 @@ footer a{color:var(--accent);text-decoration:none}
               <div class="exp-badge">🏆 FTC India Champions (Mentor)</div>
               <div class="exp-role">FIRST Robotics Mentor &amp; Design Engineer</div>
               <ul class="exp-ul">
-                <li>Designed mechanisms for FRC (2023, 2024), FTC (2023, 2024) and FGC (2022) robots.</li>
+                <li>Designed mechanisms for FRC (2023), FTC (2023, 2024) and FGC (2022) robots.</li>
                 <li>Mentored 40+ students across FTC Teams Matrix, Eureka and Paraducks, leading fabrication of 10+ robots and mechanisms.</li>
                 <li>Mentored teams to India Champions, the Design Award and 2nd Place Inspire at the FTC India Championship, and India's FGC 2022 team to a Gold Medal in Geneva.</li>
               </ul>
@@ -492,7 +492,7 @@ footer a{color:var(--accent);text-decoration:none}
           </div>
         </div>
         <div class="exp-item">
-          <div class="exp-left"><div class="exp-date">Oct 2021 – Nov 2021</div><div class="exp-co">Minerva Engineering Tools Co.</div><div class="exp-loc">Mumbai, India</div></div>
+          <div class="exp-left"><div class="exp-date">Oct 2021 – Nov 2021</div><div class="exp-co">Minerva Engineering Co.</div><div class="exp-loc">Mumbai, India</div></div>
           <div class="exp-right">
             <div class="exp-dot"></div>
             <div class="exp-card" tabindex="0">
@@ -562,7 +562,7 @@ footer a{color:var(--accent);text-decoration:none}
         <div>
           <p class="contact-intro">Have a project in mind, a collaboration idea, or just want to say hello? Fill in the form and I'll get back to you as soon as possible.</p>
           <div class="award-card"><div class="award-icon">🏆</div><div><div class="award-title">National Level Fusion 360 Innovation Design Award</div><div class="award-sub">2022 - Recognised for innovative design excellence at national level.</div></div></div>
-          <div class="award-card"><div class="award-icon">🥇</div><div><div class="award-title">FIRST Tech Challenge - World Championship Winning Alliance Captain</div><div class="award-sub">Mentored the team to World Championship-level victory.</div></div></div>
+          <div class="award-card"><div class="award-icon">🥇</div><div><div class="award-title">FIRST Robotics Mentor</div><div class="award-sub">Mentored FGC, FTC &amp; FRC teams between 2022 and 2024.</div></div></div>
           <div class="award-card"><div class="award-icon">📜</div><div><div class="award-title">2 Patent Applications Filed</div><div class="award-sub">Innovations in autonomous mobile robot design at Addverb Technologies.</div></div></div>
         </div>
         <div class="form-card">
@@ -816,14 +816,40 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')lbNav(1);
 });
 
-/* GALLERY */
+/* GALLERY
+   Tiles are built from the images that actually exist in /images/.
+   For each project the page tries <prefix>_a.jpg, _b.jpg, _c.jpg ... and shows every image
+   it finds, stopping at the first missing letter. IMGS only needs the first file name
+   (it sets the prefix, e.g. p2 or p0, and any ?v= version tag). */
 function buildGallery(pid){
-  const files=IMGS[pid]||[];if(!files.length)return '';
-  const srcs=JSON.stringify(files.map(f=>'images/'+f));
-  const cls=files.length>=3?'c3':files.length===2?'c2':'c1';
-  return '<div class="img-gallery '+cls+'">'+files.map((f,i)=>
-    '<div class="gimg" onclick=\'lbOpen('+srcs+','+i+')\'><img src="images/'+f+'" alt="Photo '+(i+1)+'" onerror="this.parentNode.style.cursor=\'default\';this.parentNode.innerHTML=\'<div class=&quot;gimg-ph&quot;><span class=&quot;ph-icon&quot;>📷</span><span>Photo '+(i+1)+'</span><code>images/'+f+'</code></div>\'"></div>'
-  ).join('')+'</div>';
+  return (IMGS[pid]||[]).length?'<div id="proj-gallery" class="img-gallery c1" style="display:none"></div>':'';
+}
+function loadGallery(pid){
+  const box=document.getElementById('proj-gallery');if(!box)return;
+  const m=(IMGS[pid][0]||'').match(/^(.*)_[a-z]\.jpg(\?.*)?$/);
+  const prefix=m?m[1]:'p'+pid, q=(m&&m[2])||'';
+  const letters='abcdefghijklmnopqrstuvwxyz', found=[], BATCH=6;
+  const alive=()=>box===document.getElementById('proj-gallery');
+  const probe=f=>new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src='images/'+f;});
+  const add=f=>{                       // show a tile as soon as its image has loaded
+    found.push('images/'+f);const i=found.length-1;
+    const t=document.createElement('div');t.className='gimg';t.onclick=()=>lbOpen(found.slice(),i);
+    t.innerHTML='<img src="images/'+f+'" alt="Photo '+(i+1)+'">';
+    box.appendChild(t);box.style.display='';
+    box.className='img-gallery '+(found.length>=3?'c3':found.length===2?'c2':'c1');
+  };
+  (async()=>{
+    for(let i=0;i<letters.length;i+=BATCH){
+      const names=letters.slice(i,i+BATCH).split('').map(c=>prefix+'_'+c+'.jpg'+q);
+      const checks=names.map(probe);  // checked in parallel, shown in order
+      for(let k=0;k<names.length;k++){
+        const ok=await checks[k];
+        if(!alive())return;
+        if(!ok){if(!found.length)box.remove();return;}
+        add(names[k]);
+      }
+    }
+  })();
 }
 
 /* VIDEO SECTION */
@@ -1006,6 +1032,7 @@ function showProject(id){
     +(id<PROJECTS.length?'<button class="pnav-btn primary" onclick="showProject('+(id+1)+')">Next →</button>':'')
     +'</div>';
   showPage('project');window.scrollTo(0,0);
+  loadGallery(id);
   if((MODELS[id]||[]).length)mountModel(id,0);
 }
 

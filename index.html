@@ -649,10 +649,13 @@ const IMGS={
 */
 const VIDS={
   1:[],
+  6:[{ type: 'local', src: 'videos/ftc2024_a.mp4', label: 'Match with me as drive coach for #20870, with #20871 as alliance partner, against #22985 & #20872' },
+     { type: 'local', src: 'videos/ftc2024_b.mp4', label: 'Custom FTC swerve drive testing for #20871' },
+     { type: 'local', src: 'videos/ftc2024_c.mp4', label: 'Custom FTC swerve drive single module testing for #20871' }],   // FTC 2024
   2:[{ type: 'youtube', id: 'XvHbO0gZETc', label: 'Assembly Line Robot' }],   // Zippy Line
   3:[{ type: 'youtube', id: 'BmOmpcwQXQM', label: 'Autonomous Robotic Forklift' }],  // FlowT 1515 & 1530
-  7:[{ type: 'local', src: 'videos/p3_20870%20%26%2020871.mp4' },
-     { type: 'local', src: 'videos/p3_Auto-High%20Pole.mp4' }],   // FTC 2023 (existing file names)
+  7:[{ type: 'local', src: 'videos/p3_20870%20%26%2020871.mp4', label: 'Matrix #20870 & Eureka #20871' },
+     { type: 'local', src: 'videos/p3_Auto-High%20Pole.mp4', label: 'Autonomous, high pole' }],   // FTC 2023 (existing file names)
   9:[{ type: 'youtube', id: 'uBVpHEbIQ7s', label: 'Robocon 2022' }],
   10:[{ type: 'youtube', id: 'Cb2LTHoq32Y', label: 'Robocon 2021' }],
 };
@@ -840,14 +843,18 @@ function loadGallery(pid){
    Local videos are found automatically: the page tries videos/<prefix>_a.mp4, _b.mp4, _c.mp4 ...
    (same prefix as the project's images, e.g. p2 or p0) and shows a tile for each one that exists,
    in order, as soon as it is found. If a project has no videos, the section is hidden. */
-function ytTile(v){
-  return '<div class="video-wrap"><iframe loading="lazy" src="https://www.youtube.com/embed/'+v.id+'?rel=0" '
-    +'title="'+(v.label||'Video')+'" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>';
+function vidTile(inner,label){        // a label shows as the video's name underneath it
+  const w='<div class="video-wrap">'+inner+'</div>';
+  return label?'<figure class="gfig">'+w+'<figcaption>'+label+'</figcaption></figure>':w;
 }
-function localTile(src){return '<div class="video-wrap"><video controls preload="metadata" src="'+src+'"></video></div>';}
+function ytTile(v){
+  return vidTile('<iframe loading="lazy" src="https://www.youtube.com/embed/'+v.id+'?rel=0" '
+    +'title="'+(v.label||'Video')+'" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>',v.label);
+}
+function localTile(src,label){return vidTile('<video controls preload="metadata" src="'+src+'"></video>',label);}
 function buildVideos(pid){
   const vids=VIDS[pid]||[];
-  const items=vids.map(v=>v.type==='youtube'?ytTile(v):v.type==='local'?localTile(v.src):'').filter(Boolean);
+  const items=vids.map(v=>v.type==='youtube'?ytTile(v):v.type==='local'?localTile(v.src,v.label):'').filter(Boolean);
   return '<div class="video-section" id="proj-videos-sec"'+(items.length?'':' style="display:none"')+'>'
     +'<div class="video-section-ttl">Videos</div>'
     +'<div class="video-grid '+(items.length>1?'v2':'v1')+'" id="proj-videos">'+items.join('')+'</div>'

@@ -355,8 +355,9 @@ footer a{color:var(--accent);text-decoration:none}
       <div class="nav-dd">
         <div class="nav-dd-item" onclick="navToFilter('industrial')">🏭 Industrial / AMR &amp; AGVs</div>
         <div class="nav-dd-item" onclick="navToFilter('competition')">🤖 Competition Robots</div>
-        <div class="nav-dd-item" onclick="navToFilter('mechanism')">⚙️ Mechanisms</div>
         <div class="nav-dd-item" onclick="navToFilter('academic')">🎓 Academic / Research</div>
+        <div class="nav-dd-item" onclick="navToFilter('outreach')">🤝 Mentorship / Outreach</div>
+        <div class="nav-dd-item" onclick="navToFilter('mechanism')">⚙️ Mechanisms</div>
         <div class="nav-dd-div"></div>
         <div class="nav-dd-item" onclick="navToFilter('all')">📋 All Projects</div>
       </div>
@@ -386,7 +387,7 @@ footer a{color:var(--accent);text-decoration:none}
         <button class="btn-secondary" onclick="navTo('contact')">Get in Touch</button>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Projects</div></div>
+        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Projects</div></div>
         <div class="stat"><div class="stat-num">2</div><div class="stat-label">Patents</div></div>
         <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Yrs R&D</div></div>
         <div class="stat"><div class="stat-num">8.82</div><div class="stat-label">CGPA</div></div>
@@ -441,8 +442,8 @@ footer a{color:var(--accent);text-decoration:none}
               <div class="exp-role">Mechanical Design Engineer, R&amp;D</div>
               <ul class="exp-ul">
                 <li>Led the original design of multiple pallet-handling forklift AMRs (1–1.5 t payload), now deployed at customer sites.</li>
-                <li>Delivered the complete FlowT 1000 design within three months of joining, then raised its rated payload from 1,000 kg to 1,500 kg by re-optimizing the bell-crank linkage, with the same actuators and no added BOM cost.</li>
-                <li>Led the mechanical design of the Assembly Line Robot (Zippy Line), a 250 kg payload AGV for two-wheeler assembly lines.</li>
+                <li>Designed the FlowT 1000 autonomous pallet truck, with a tricycle drivetrain, hydraulic lift and damped suspension for lateral stability.</li>
+                <li>Designed Flexible Assembly Line AGV (Zippy Line), a 250 kg payload AGV with synchronized telescopic lifter and tire clamping for two-wheeler assembly lines.</li>
                 <li>Took products from concept to manufacturing release, including GD&amp;T (ASME Y14.5) drawings, prototype builds and validation testing.</li>
               </ul>
             </div>
@@ -541,13 +542,14 @@ footer a{color:var(--accent);text-decoration:none}
       <div class="section-tag">Portfolio</div>
       <h2 class="section-title">Projects</h2>
       <div class="divider"></div>
-      <p class="section-sub">30+ projects spanning industrial AMRs, competition robotics, custom mechanisms, and academic research. Use the filters to explore by category.</p>
+      <p class="section-sub">20+ projects spanning industrial AMRs, competition robotics, academic research, mentorship and custom mechanisms. Use the filters to explore by category.</p>
       <div class="proj-filter-bar">
         <button class="filter-btn active" data-cat="all"         onclick="applyFilter('all',this)">All <span class="fc" id="fc-all">0</span></button>
         <button class="filter-btn"        data-cat="industrial"  onclick="applyFilter('industrial',this)">🏭 Industrial / AMR &amp; AGVs <span class="fc" id="fc-industrial">0</span></button>
         <button class="filter-btn"        data-cat="competition" onclick="applyFilter('competition',this)">🤖 Competition Robots <span class="fc" id="fc-competition">0</span></button>
-        <button class="filter-btn"        data-cat="mechanism"   onclick="applyFilter('mechanism',this)">⚙️ Mechanisms <span class="fc" id="fc-mechanism">0</span></button>
         <button class="filter-btn"        data-cat="academic"    onclick="applyFilter('academic',this)">🎓 Academic / Research <span class="fc" id="fc-academic">0</span></button>
+        <button class="filter-btn"        data-cat="outreach"    onclick="applyFilter('outreach',this)">🤝 Mentorship / Outreach <span class="fc" id="fc-outreach">0</span></button>
+        <button class="filter-btn"        data-cat="mechanism"   onclick="applyFilter('mechanism',this)">⚙️ Mechanisms <span class="fc" id="fc-mechanism">0</span></button>
       </div>
       <div id="proj-content"></div>
     </div>
@@ -595,24 +597,35 @@ footer a{color:var(--accent);text-decoration:none}
 const CAT={
   industrial:{label:'Industrial / AMR & AGVs',icon:'🏭'},
   competition:{label:'Competition Robots',icon:'🤖'},
-  mechanism:{label:'Mechanisms',icon:'⚙️'},
   academic:{label:'Academic / Research',icon:'🎓'},
+  outreach:{label:'Mentorship / Outreach',icon:'🤝'},
+  mechanism:{label:'Mechanisms',icon:'⚙️'},
 };
 
 const IMGS={
-  1:['p1_a.jpg','p1_b.jpg','p1_c.jpg','p1_d.jpg'],2:['p2_a.jpg?v=2','p2_b.jpg?v=2'],
-  3:['p3_a.jpg','p3_b.jpg','p3_c.jpg','p3_d.jpg','p3_e.jpg','p3_f.jpg','p3_g.jpg'],4:['p4_a.jpg','p4_b.jpg','p4_c.jpg'],
-  5:['p5_a.jpg','p5_b.jpg'],6:['p6_a.jpg','p6_b.jpg','p6_c.jpg'],
-  7:['p7_a.jpg','p7_b.jpg'],8:['p8_a.jpg','p8_b.jpg'],9:['p9_a.jpg'],
-  10:['p10_a.jpg','p10_b.jpg'],11:['p11_a.jpg','p11_b.jpg'],12:['p12_a.jpg','p12_b.jpg'],
-  13:['p13_a.jpg','p13_b.jpg'],14:['p14_a.jpg','p14_b.jpg'],15:['p15_a.jpg','p15_b.jpg'],
-  16:['p16_a.jpg'],17:['p17_a.jpg','p17_b.jpg'],18:['p18_a.jpg','p18_b.jpg'],
-  19:['p19_a.jpg','p19_b.jpg'],20:['p20_a.jpg','p20_b.jpg','p20_c.jpg','p20_d.jpg'],
-  21:['p21_a.jpg','p21_b.jpg'],22:['p22_a.jpg'],23:['p23_a.jpg','p23_b.jpg'],
-  24:['p24_a.jpg','p24_b.jpg'],25:['p25_a.jpg','p25_b.jpg','p25_c.jpg'],
-  26:['p26_a.jpg','p26_b.jpg','p26_c.jpg'],27:['p27_a.jpg','p27_b.jpg','p27_c.jpg','p27_d.jpg'],
-  28:['p28_a.jpg','p28_b.jpg'],29:['p29_a.jpg','p29_b.jpg'],
-  30:['p30_a.jpg','p30_b.jpg','p30_c.jpg','p30_d.jpg'],
+  /* One entry per project. The first file name sets the prefix the page looks for:
+     every image named <prefix>_a.jpg, _b.jpg ... in /images/ is shown automatically.
+     Projects that already had photos keep their existing file names.
+     Projects without photos yet use their own prefix (e.g. flowt1515_a.jpg). */
+  1:['p1_a.jpg'],            // FlowT 1000
+  2:['p2_a.jpg?v=2'],        // Zippy Line
+  3:['flowt1515_a.jpg'],     // FlowT 1515 & 1530
+  4:['trakr_a.jpg'],         // Advanced Robotic Systems
+  5:['eotcrane_a.jpg'],      // EOT crane
+  6:['ftc2024_a.jpg'],       // FTC 2024
+  7:['p3_a.jpg'],            // FTC 2023 (existing p3 photos)
+  8:['p7_a.jpg'],            // FRC 2023 (existing p7 photos)
+  9:['p8_a.jpg'],            // Robocon 2022 (existing p8 photos)
+  10:['p9_a.jpg'],           // Robocon 2021 (existing p9 photo)
+  11:['railway_a.jpg'],      // Railway crack detection
+  12:['gyro2w_a.jpg'],       // Self-balancing 2-wheeler
+  14:['wheelchair_a.jpg'],   // EEG wheelchair
+  15:['hipfea_a.jpg'],       // Hip joint FEA
+  16:['quadcopter_a.jpg'],   // Quadcopter
+  17:['p10_a.jpg'],          // Cycloidal gearbox (existing p10 photos)
+  18:['p18_a.jpg'],          // Slew bearing (existing p18 photos)
+  25:['p14_a.jpg'],          // Self-locking gripper (existing p14 photos)
+  32:['p32_a.jpg'],          // Mentorship / Outreach
 };
 
 /*
@@ -635,34 +648,13 @@ const IMGS={
      ],
 */
 const VIDS={
-  1:[{ type: 'youtube', id: 'BmOmpcwQXQM', label: 'Demo video' }],  // FlowT Forklift AMR — add YouTube ID or local file
-  2:[{ type: 'youtube', id: 'XvHbO0gZETc', label: 'Demo video' }],  // Assembly Line Robot
-  3:[],  // FTC 2023 Full Robot
-  4:[],  // Mecanum Drivetrain
-  5:[],  // Turret Mechanism
-  6:[],  // Lifting Mechanism
-  7:[],  // FRC 2023 Swerve
-  8:[{ type: 'youtube', id: 'uBVpHEbIQ7s', label: 'Demo video' }],  // Robocon 2022
-  9:[{ type: 'youtube', id: 'Cb2LTHoq32Y', label: 'Demo video' }],  // Robocon 2021
-  10:[], // Cycloidal Gearbox
-  11:[], // Compliant Cone Intake
-  12:[], // Lightweight Structural
-  13:[], // Throwing Mechanism
-  14:[], // Self-locking Gripper
-  15:[], // Pneumatic Gripper
-  16:[], // Electrical Gripper
-  17:[], // Potentiometer Mount
-  18:[], // 3D Printed Slew Bearing
-  19:[], // Odometry Pods
-  20:[], // Picking Mechanism
-  21:[], // Arrow Ground Claw
-  22:[], // Sheet Metal Bending Die
-  23:[], // Railway Crack Bot
-  24:[], // Self-Balancing 2-Wheeler
-  25:[], // Mind Control Wheelchair
-  26:[], // Hip Joint FEA
-  27:[], // Quadcopter Drone
-  28:[], // EOT Crane
+  1:[],
+  2:[{ type: 'youtube', id: 'XvHbO0gZETc', label: 'Assembly Line Robot' }],   // Zippy Line
+  3:[{ type: 'youtube', id: 'BmOmpcwQXQM', label: 'Autonomous Robotic Forklift' }],  // FlowT 1515 & 1530
+  7:[{ type: 'local', src: 'videos/p3_20870%20%26%2020871.mp4' },
+     { type: 'local', src: 'videos/p3_Auto-High%20Pole.mp4' }],   // FTC 2023 (existing file names)
+  9:[{ type: 'youtube', id: 'uBVpHEbIQ7s', label: 'Robocon 2022' }],
+  10:[{ type: 'youtube', id: 'Cb2LTHoq32Y', label: 'Robocon 2021' }],
 };
 
 /*
@@ -691,48 +683,32 @@ const MODELS={
 };
 
 const PROJECTS=[
-  {id:1,cat:'industrial',year:'2024–Present',icon:'🏭',title:'FlowT Forklift AMR',desc:'Led original design of multiple pallet-handling Forklift AMR products for ground-to-ground and ground-to-rack applications. 1–1.5 ton payload; deployed at live customer sites. Two patents filed.',highlights:['1–1.5 ton payload','Ground & rack configs','Live customer deployments','2 patents filed','GD&T drawings & BOMs','Full lifecycle management']},
-  {id:2,cat:'industrial',year:'2024–Present',icon:'🤖',title:'Assembly Line Robot (AGV)',desc:"Led original mechanical design of Addverb's Assembly Line Robot - a 250 kg payload AGV for automotive assembly-line automation with synchronized lifting, in-place turning, and autonomous navigation.",highlights:['250 kg payload','Automotive assembly-line','Synchronized lifting','In-place turning','Autonomous navigation','Chassis & material handling']},
-  /*
-    ===== IMAGE NAMES — FTC 2023 FULL ROBOT (project 3) =====
-    Save each image in /images/ with exactly this name. Until a file exists, the page shows
-    a placeholder with the file name, so you can see where each one goes.
-
-    Overview gallery (top of the page — the robot/team photos):
-      p3_a.jpg   Main hero shot of the robot (also used as the project card thumbnail)
-      p3_b.jpg   Gripper picking a cone
-      p3_c.jpg   Chassis / drivetrain under construction
-      p3_d.jpg   Team with the robot
-      p3_e.jpg   Robot being assembled on the bench
-      p3_f.jpg   Robot on the field
-      p3_g.jpg   Competition pits / judging
-
-    01 Drivetrain & Odometry
-      p3_drive_top.jpg        Top view of the drivetrain with X / Y axes marked
-      p3_drive_cad.jpg        Side view CAD of the drivetrain
-      p3_odometry_pod.jpg     Sprung odometry (encoder) pod
-    02 Lifting Subsystem
-      p3_lift_robot.jpg       Lift raised on the robot
-      p3_lift_drum.jpg        Rope-and-drum close-up
-      p3_lift_slide.jpg       Linear slide (CAD / part)
-    03 Turret
-      p3_turret_cad.jpg       Full robot CAD showing the turret
-      p3_turret_photo.jpg     Turret assembly photo
-      p3_turret_ring_a.jpg    Turret ring CAD — view 1
-      p3_turret_ring_b.jpg    Turret ring CAD — view 2
-      p3_turret_detail.jpg    Bearing section detail drawing
-    04 Horizontal Slider, Wrist Joint, Gripper & Extension
-      p3_slider_wrist.jpg     Slider and wrist on the robot
-      p3_wrist_closeup.jpg    Wrist joint close-up
-      p3_gripper_cad.jpg      Gripper & extension CAD
-      p3_gripper_fea.jpg      Von Mises / deflection FEA result
-      p3_gripper_photo.jpg    Gripper on the robot
-      p3_gripper_field.jpg    Robot with cones on the field
-  */
-  {id:3,cat:'competition',year:'2023',icon:'🦾',title:'FTC 2023 - 20870 Matrix',
+  {id:1,cat:'industrial',year:'2024–Present',icon:'🏭',title:'FlowT 1000 - Pallet Truck AMR',
+    desc:'Autonomous pallet truck with a tricycle drivetrain and a hydraulic lift. Three wheels always stay in contact with the floor, so traction and odometry remain predictable on uneven warehouse floors without relying on suspension to keep each wheel loaded. The trade-off is lateral stability, since a triangular support base gives a smaller tip-over margin to the side, so a spring and hydraulic damper arrangement acts as suspension, absorbing and damping the lateral load transfer that builds up during turns.',
+    highlights:['Tricycle drivetrain with three-point floor contact','Spring and hydraulic damper suspension for lateral loads in turns','Hydraulic lift','Drivetrain dynamics and stability analysis','Designed from concept to manufacturing release']},
+  {id:2,cat:'industrial',year:'2024–2025',icon:'🤖',title:'Zippy Line - Assembly Line Robot (AGV)',
+    desc:'Original mechanical design of the 250 kg payload AGV behind an autonomous, flexible assembly line for two-wheelers. A line built from mobile robots can be re-sequenced in software instead of being rebuilt like a fixed conveyor, so each AGV combines chassis handling, material movement and tugging, with synchronized lifting and in-place turning.',
+    highlights:['250 kg payload','Chassis handling, material movement and tugging on one platform','Synchronized lifting','In-place turning for compact station layouts','Autonomous navigation','Concept to manufacturing release with GD&T (ASME Y14.5)']},
+  {id:3,cat:'industrial',year:'2024–Present',icon:'🏭',title:'FlowT 1515 & 1530 - Forklift AMR',
+    desc:'Pallet-handling forklift AMRs for ground-to-ground and ground-to-rack transfers with 1 to 1.5 t payloads, designed from scratch and deployed at customer sites. Lifting a load to rack height raises the combined centre of mass, so tip-over stability under acceleration and braking bounds the design as much as structural strength does.',
+    highlights:['Ground-to-ground and ground-to-rack variants','1 to 1.5 t payload range','Stability analysis for raised loads','GD&T (ASME Y14.5) drawings, BOMs and ISO compliance','Prototype builds and validation testing','Deployed at customer sites, running in fleets through full shifts']},
+  {id:4,cat:'industrial',year:'2026',icon:'🦿',title:'Advanced Robotic Systems - Trakr & Elixis-W',
+    desc:'Mechanical design with Addverb’s advanced robotics team on end-effectors and legs for humanoid and quadruped robots. Unlike wheeled AMRs, these robots make and break contact with objects and terrain continuously, so compliance and mass distribution matter as much as stiffness.',
+    highlights:['End-effector design','Leg mechanisms for legged robots','Humanoid and quadruped platforms','From wheeled AMRs to legged robots']},
+  {id:5,cat:'industrial',year:'2021',icon:'🏗️',title:'Industrial EOT Overhead Crane',
+    desc:'Design of a 1-ton underslung EOT crane for moving die-casting moulds and tools around a workshop, completed during a design internship at Minerva Engineering Co. An underslung bridge runs on the bottom flanges of runway beams hung from the building structure, which saves headroom and floor space compared with a top-running crane on columns.',
+    highlights:['1-ton capacity','Underslung bridge on the runway beam flanges','Runway, end carriages and bridge girder','Hoist and travel drive mechanisms','Sized for die-casting moulds and tools','Shop floor layout planning']},
+  {id:6,cat:'competition',year:'2024',icon:'🦾',title:'FTC 2024 - #20870, #20871, #22985 + other teams',
+    desc:'Mechanism design and mentoring across FTC teams for the 2023–24 season, including Matrix #20870, Eureka #20871 and Paraducks #22985. A passive gripper used thin polycarbonate flexures in place of hinges and springs to hold two misaligned hexagonal pixels, and a 3D-printed plunger released them one at a time with a single servo. Repeated cycling caused fatigue softening in the printed flexures, so the design was revised for cyclic endurance rather than first-cycle performance.',
+    highlights:['Eureka #20871 India Champions (Winning Alliance Captain), Worlds qualifier','Paraducks #22985 Design Award, India Championship','Compliant intake tolerant of misaligned pixels','Single-servo, one-at-a-time release','Print orientation changed and flexures replaced on a schedule']},
+  /* FTC 2023 (project 7) image names. Overview gallery uses p3_a.jpg, p3_b.jpg ... automatically.
+     Design Breakdown images: p3_drive_top, p3_drive_cad, p3_odometry_pod, p3_lift_robot, p3_lift_drum,
+     p3_lift_slide, p3_turret_cad, p3_turret_photo, p3_turret_detail, p3_turret_ring_a, p3_turret_ring_b,
+     p3_slider_wrist, p3_wrist_closeup, p3_gripper_cad, p3_gripper_fea, p3_gripper_photo, p3_gripper_field (.jpg) */
+  {id:7,cat:'competition',year:'2023',icon:'🦾',title:'FTC 2023 - #20870, #20871, #22985 + other teams',
     sectionsTitle:'20870 FTC Matrix Design Breakdown',
     desc:'Full competition robot designed for FIRST Tech Challenge 2023 to autonomously pick cones and place them at field locations. A compact, low-CG mecanum drivetrain, a 135.5:1 turret, a rope-and-drum lift and a lightweight gripper & extension let the robot lift, pivot and place cones independently of its heading - built around a 6-second autonomous cycle.',
-    highlights:['Mecanum holonomic drive','3 sprung odometry pods (X, Y, θ)','Turret - 135.5:1 reduction','Rope-and-drum lift, 35in height','~1.5 kg gripper & extension','Outtake structure under 200 g','6 s autonomous cycle time','FEA-checked (Von Mises & deflection)'],
+    highlights:['Matrix #20870 2nd Place Inspire Award, India Championship','Mecanum holonomic drive','3 sprung odometry pods (X, Y, θ)','Turret - 135.5:1 reduction','Rope-and-drum lift, 35in height','~1.5 kg gripper & extension','Outtake structure under 200 g','6 s autonomous cycle time','FEA-checked (Von Mises & deflection)'],
     sections:[
       {title:'Drivetrain & Odometry',
        points:['One of the robot’s most compact and distinctive features - mass concentrated at the centre and kept as low as possible to resist tipping.',
@@ -762,38 +738,48 @@ const PROJECTS=[
                'Aggressive weight reduction of the structural parts brought the assembly to around 1.5 kg.',
                'Von Mises stress and deflection analyses confirmed the structure would hold up.',
                'The outtake structure came in under 200 g - a significant saving, given that multiple servos and the gripper still had to be added.'],
-       note:'In hindsight: the wrist joint was a weak point and could be redesigned to be more robust.',
-       /* Videos for this subsection. Fill in ONE of:  id:'YOUTUBE_ID'   or   src:'videos/p3_slider_extension.mp4'
-          Leave both out to show the placeholder tile. */
-       vids:[{label:'Horizontal slider extension', file:'videos/p3_slider_extension.mp4'},
-             {label:'Wrist joint motion',          file:'videos/p3_wrist_motion.mp4'}],
+       note:'In hindsight, the wrist joint was the weak point and would be redesigned for more robustness.',
+       /* Videos for this subsection (id:'YOUTUBE_ID' or src:'videos/...mp4') */
+       vids:[{label:'Horizontal slider extension', src:'videos/p3_slider_extension.mp4'},
+             {label:'Wrist joint motion',          src:'videos/p3_wrist_motion.mp4'}],
        imgs:[['p3_slider_wrist.jpg','Slider and wrist on the robot'],['p3_wrist_closeup.jpg','Wrist joint close-up'],['p3_gripper_cad.jpg','Gripper & extension CAD'],['p3_gripper_fea.jpg','Von Mises stress / deflection FEA'],['p3_gripper_photo.jpg','Gripper on the robot'],['p3_gripper_field.jpg','On the field with cones']]},
     ]},
-  {id:4,cat:'competition',year:'2023',icon:'🛞',title:'FTC 2023 - Mecanum Drivetrain',desc:'Compact Mecanum drivetrain with odometry pods for robot localization in X, Y, and θ. Low CG to prevent toppling; full holonomic movement for high field agility.',highlights:['Full holonomic movement','Odometry pods (X, Y, θ)','Low CG design','Compact form factor','Custom manufactured','3D printed mounts']},
-  {id:5,cat:'competition',year:'2023',icon:'🔄',title:'Turret Mechanism',desc:'Reduces cycle time for autonomous and driver periods. 3 bearings spaced equally around a circumference replace bulky COTS bearings, enabling smooth frictionless rotation.',highlights:['3-bearing distributed load','No large COTS bearings','Smooth frictionless rotation','Optimized for cycle time','3D printed ring','Custom arrangement']},
-  {id:6,cat:'competition',year:'2023',icon:'⬆️',title:'Lifting Mechanism - FTC 2023',desc:'Lifts cones from variable heights to a maximum of 35in (889mm) using a combination of sliders and string systems.',highlights:['35in (889mm) max height','String + slider system','Variable pick heights','Lightweight design','Integrated with turret','Competition use']},
-  {id:7,cat:'competition',year:'2023',icon:'🤖',title:'FRC 2023 - Swerve Drive Robot',desc:'Most complex robot designed - picks compliant cones and cubes for grid deposition. Swerve drive for fast localization; Falcon 500 motors (6300 RPM, 4.69 Nm) with variable planetary gearboxes.',highlights:['Swerve drive','Falcon 500 (6300 RPM)','4.69 Nm stall torque','Variable planetary GBX','Compliant cone intake','15s auto + 2 min driver']},
-  {id:8,cat:'competition',year:'2022',icon:'🏆',title:'Robocon 2022 - R1 & R2 Robots',desc:'R1: 3-wheel holonomic drive with flywheel shooter for Lagori at adjustable pitch. R2: 3-wheel holonomic with Lagori stacking and belt-driven ball picking via linear guides.',highlights:['3-wheel holonomic (both)','Flywheel shooter (R1)','Adjustable pitch (R1)','Lagori stacking (R2)','Belt ball picking (R2)','Linear guide systems']},
-  {id:9,cat:'competition',year:'2021',icon:'🎯',title:'Robocon 2021 - Arrow Robots',desc:'Two robots picking arrows and shooting into targets. Bot 1: rack pick + thrower. Bot 2: ground claw + spring thrower with pneumatic angle adjustment via lead screw.',highlights:['Pneumatic arrow gripper','Spring-loaded thrower','Lead screw angle adj.','Ground-picking claw','Worm gear rotation','Potentiometer feedback']},
-  {id:10,cat:'mechanism',year:'2023',icon:'⚙️',title:'Cycloidal Drive Gearbox',desc:'3D printed cycloidal gearbox without bearings or rollers. 10:1 reduction, 30mm thick, 50mm footprint, hex profile I/O shaft. Comparative study vs. planetary gearbox.',highlights:['10:1 reduction ratio','30mm thick, 50mm footprint','No bearings or rollers','Hex profile I/O','FDM 3D printed','vs. planetary study']},
-  {id:11,cat:'mechanism',year:'2023',icon:'🦀',title:'Compliant Cone Intake - FRC',desc:'Active compliant wheels securely grip and transport compliant cones at different heights for the FRC 2023 challenge.',highlights:['Active compliant wheels','Secure cone retention','Multi-height deposition','Integrated with swerve robot','Belt-driven','Custom roller geometry']},
-  {id:12,cat:'mechanism',year:'2023',icon:'🏗️',title:'Lightweight Structural Components',desc:'Optimized structural design for the FTC 2023 lifter end - extremely light weight yet rigid to support horizontal extension along the gripper.',highlights:['Weight-optimized','Rigid & lightweight','Horizontal extension support','FDM 3D printed','Competition use','Custom geometry']},
-  {id:13,cat:'mechanism',year:'2021',icon:'🏹',title:'Throwing Mechanism - Robocon 2021',desc:'Pneumatic piston cocks a striker; four springs propel the arrow on release. Lead screw + motor adjusts angle. Unique snapping motor mount solves complex kinematic constraints.',highlights:['Pneumatic cocking','4-spring propulsion','Lead screw angle control','Snapping motor mount','3D printed hinge','Adjustable trajectory']},
-  {id:14,cat:'mechanism',year:'2021',icon:'✊',title:'Self-locking Gripper',desc:'Passive gripper using torsion and compression springs. Pushing an object in closes and locks the claw; a release trigger drops it. No power required to grip.',highlights:['Passive locking','Torsion spring claws','Compression spring lock','Release trigger','No power to grip','Mechanically elegant']},
-  {id:15,cat:'mechanism',year:'2021',icon:'🤏',title:'Pneumatic Gripper',desc:'3D printed gripper arms for pneumatic actuation to pick arrows or cylindrical objects, with a guide plate for precise arrow alignment.',highlights:['3D printed arms','Pneumatic actuation','Cylindrical object grip','Guide plate','Custom profile','Competition-grade']},
-  {id:16,cat:'mechanism',year:'2021',icon:'⚡',title:'Electrical Gripper',desc:'3D printed gripper using linkages and a push-pull solenoid actuator. Rapid prototyping solution requiring no compressed air.',highlights:['Push-pull solenoid','3D printed linkages','Compact design','Electric actuation','No air required','Fast actuation']},
-  {id:17,cat:'mechanism',year:'2021',icon:'📡',title:'Potentiometer Mount',desc:'Custom 3D printed mount for a hollow shaft potentiometer on the picking mechanism, enabling accurate angular position feedback from the DC worm gear motor.',highlights:['Hollow shaft potentiometer','DC worm gear feedback','Angular position control','3D printed bracket','Custom mounting','Precision control']},
-  {id:18,cat:'mechanism',year:'2022',icon:'🔵',title:'3D Printed Slew Bearing',desc:'Custom 3D printed slew bearing for low-load applications using angled cylindrical rollers handling both axial and radial loads.',highlights:['Axial + radial load','Cylindrical rollers','Low-load application','FDM 3D printed','Alternative to COTS','Compact design']},
-  {id:19,cat:'mechanism',year:'2022',icon:'📡',title:'Odometry Pods - Holonomic Drive',desc:'Odometry pods with Omni wheel + encoder providing 2-axis position feedback for accurate field localization (X, Y, θ) on 3-wheel holonomic robots.',highlights:['2-axis position feedback','Omni wheel + encoder','X, Y, θ localization','3-wheel holonomic','Custom bracket','Competition use']},
-  {id:20,cat:'mechanism',year:'2021',icon:'✋',title:'Picking Mechanism - Robocon 2021',desc:'Picks 5 arrows at a time from the rack using pneumatic or electric grippers. DC 12V worm gear motor rotates the complete assembly for positioning.',highlights:['5 arrows at once','Pneumatic or electric','DC 12V worm gear','Full rotation','Modular design','Competition-grade']},
-  {id:21,cat:'mechanism',year:'2021',icon:'🦀',title:'Arrow Ground Picking Claw',desc:'Forklift-inspired claw picks arrows from the ground. Servo motor and hook on servo horn secure the arrow during transfer to the thrower.',highlights:['Forklift-inspired','Servo actuated','Hook on servo horn','Ground pickup','Aluminium + 3D print','Arrow retention']},
-  {id:22,cat:'mechanism',year:'2021',icon:'🔧',title:'Sheet Metal Bending Die',desc:'3D printed bench-vice-mounted die for bending 2–3mm aluminium sheets at 90°. Simple, repeatable custom tooling solution.',highlights:['90° bending die','2–3mm aluminium','Bench vice mounted','3D printed','Custom tooling','Repeatable bends']},
-  {id:23,cat:'academic',year:'2022',icon:'🚂',title:'Railway Track Crack Detection Bot',desc:'Prototype bot detecting cracks >2cm on railway tracks using ultrasonic sensors and an ML-trained camera. Unique traversal mechanism for compact movement along the track.',highlights:['ML crack detection >2cm','Ultrasonic + camera','Custom track traversal','Compact form factor','Prototype build','Computer vision']},
-  {id:24,cat:'academic',year:'2022',icon:'🛵',title:'Self-Balancing 2-Wheeler (Gyroscope)',desc:'Two-wheeled vehicle using mechanical gyroscopes for passive self-balancing. Spinning discs generate a counter-reacting torque when the vehicle tilts.',highlights:['Passive gyroscopic balance','Spinning disc gyros','No active control','Counter-reacting torque','Two-wheel vehicle','Educational build']},
-  {id:25,cat:'academic',year:'2021',icon:'♿',title:'Mind Control Assistive Wheelchair',desc:'Wheelchair platform for mind-control assistive technology with BLDC hub motor rear wheels and caster front wheels. Structural FEA performed in Ansys.',highlights:['BLDC hub motor drive','Mind-control platform','Ansys FEA','Caster front wheels','Full chassis design','Assistive tech']},
-  {id:26,cat:'academic',year:'2021',icon:'🦴',title:'Hip Joint FEA - Ansys',desc:'FEA in Ansys Workbench 2021 comparing structural efficiency of natural femur bone vs. hip replacement implant. Results published as an academic paper.',highlights:['Ansys Workbench 2021','Femur vs. implant','FEA stress analysis','Hip replacement study','Academic paper','Biomedical engineering']},
-  {id:27,cat:'academic',year:'2019',icon:'🚁',title:'BLDC Quadcopter Drone',desc:'Self-built quadcopter using KK 2.1.5 flight controller and 2212 1000kv BLDC motors. Focus on mechanical aspects - frame design, motor mounting, and balance.',highlights:['KK 2.1.5 controller','2212 1000kv BLDC','Self-built frame','X-configuration','Mechanical dynamics','Educational build']},
-  {id:28,cat:'industrial',year:'2021',icon:'🏗️',title:'Industrial EOT Overhead Crane',desc:'Design of an EOT underslung crane for 1-ton loads covering runway, end carriages, bridge, drive mechanisms, and shop floor planning.',highlights:['1-ton load','Underslung crane','Runway + end carriages','Drive mechanism','Shop floor planning','Structural analysis']},
+  {id:8,cat:'competition',year:'2023',icon:'🤖',title:'FRC 2023 - #8570, #7539',
+    desc:'Mechanism design for FRC teams Binary-Bolts #8570 and Elev8 #7539, whose robot picked compliant cones and cubes and scored them on the grid. Swerve modules steer each wheel independently, so the robot can translate and rotate at the same time, and an active compliant-wheel intake absorbs the variation in cone shape and orientation.',
+    highlights:['Both teams won Autonomous Awards at US Regionals','Swerve drive with independent steering per module','Falcon 500 motors (6300 RPM, 4.69 Nm stall torque)','Variable planetary gearboxes to tune speed and torque','Compliant-wheel intake for cones and cubes at different heights']},
+  {id:9,cat:'competition',year:'2022',icon:'🏆',title:'Robocon 2022 - R1 & R2 Robots',
+    desc:'Two robots for DD Robocon 2022 with Team KJSCE Robocon, which finished All India Rank 6 of 50. Both used three-wheel holonomic drivetrains, since three contact points always stay on the floor where a rigid four-wheel base can lift a wheel. R2’s Lagori lift carried a counterweight matched to the carriage plus half the average Lagori, so the motor needed similar torque lifting loaded and descending empty.',
+    highlights:['All India Rank 6 of 50','R1 flywheel shooter with adjustable pitch','R2 Lagori stacking and belt-driven ball picking','Lift cycle time cut from 8 s to 5 s','Acceleration feedforward added to PID for the extra moving mass','Validated by simulating SolidWorks models in MATLAB Simulink']},
+  {id:10,cat:'competition',year:'2021',icon:'🎯',title:'Robocon 2021 - R1 & R2 Robots',
+    desc:'Two robots for DD Robocon 2021 that picked arrows and threw them into targets. One picked from a rack and threw; the other picked arrows off the ground with a claw and launched them with a striker that a pneumatic piston cocks against four springs, while a motor-driven lead screw sets the launch angle.',
+    highlights:['Pneumatically cocked, four-spring thrower','Lead-screw launch angle adjustment','Pneumatic arrow gripper','Ground-picking claw','Worm gear rotation of the picking assembly','Potentiometer feedback for angular position']},
+  {id:11,cat:'academic',year:'2022',icon:'🚂',title:'Railway Track Crack Detection Bot',
+    desc:'Research internship prototype, built with graduate students, of a single-rail robot that detects cracks using ultrasonic sensors and an ML camera. Riding one rail removes lateral support, so the robot was laid out as a two-wheel vehicle with spring-loaded guide wheels pressing on the rail’s sides, keeping it balanced and tracking through turns on a smooth, low-traction rail with bolted fish plates.',
+    highlights:['Ultrasonic sensing and ML camera','Single-rail, two-wheel layout','Spring-loaded side guide wheels for balance and tracking','Handles turns and bolted fish plates','Built for a smooth, low-traction steel rail']},
+  {id:12,cat:'academic',year:'2022',icon:'🛵',title:'Self-Balancing 2-Wheeler (Gyroscope)',
+    desc:'Two-wheeled vehicle stabilized by mechanical gyroscopes. As the vehicle starts to roll, the spinning discs precess and generate a gyroscopic torque that opposes the roll, giving passive stability without sensors or active control.',
+    highlights:['Passive gyroscopic stabilization','Spinning-disc gyroscopes','Precession torque opposes roll','No sensors or active control','Built and tested as a two-wheel vehicle']},
+  {id:14,cat:'academic',year:'2021',icon:'♿',title:'Mind Control Assistive Wheelchair',
+    desc:'Research internship, with graduate students, on a wheelchair driven by microvolt-level signals from a consumer EEG headset. Eye movement (EOG), muscle activity (EMG) and head motion produced spikes far larger than the cortical signals, and dry electrodes added vibration artifacts, which made signal separation the core challenge rather than the drive hardware.',
+    highlights:['Consumer EEG headset control','EOG, EMG and head-motion artifacts identified','Dry-electrode vibration artifacts','BLDC hub motor rear wheels, caster front wheels','Chassis checked with Ansys FEA']},
+  {id:15,cat:'academic',year:'2021',icon:'🦴',title:'Hip Joint FEA - Ansys',
+    desc:'Research internship comparing a natural femur with a hip-replacement femoral stem in Ansys Workbench, using simplified CAD assemblies and rigid-body assumptions to keep solve times manageable. Titanium-alloy stems, closer to bone in stiffness, were compared across cross-sections to show how stem geometry shifts the stress distribution along the stem.',
+    highlights:['Natural femur vs. femoral stem implant','Titanium-alloy stems for a closer stiffness match to bone','Circular, oval, elliptical and trapezoidal sections compared','Stress distribution along the stem','Rigid-body assumptions to manage solve time']},
+  {id:16,cat:'academic',year:'2019',icon:'🚁',title:'BLDC Quadcopter Drone',
+    desc:'Self-built quadcopter to understand how a drone flies and is controlled. The flight controller mixes roll, pitch, yaw and throttle commands into separate PWM signals for each motor, and high-frequency motor vibration saturated the IMU, so soft mounts were added as a mechanical low-pass filter.',
+    highlights:['KK 2.1.5 flight controller','2212 1000 kV BLDC motors','X-configuration frame','Motor mixing into per-motor PWM','Soft IMU mounts as a mechanical vibration filter']},
+  {id:32,cat:'outreach',year:'2023-2024',icon:'🤝',title:'Mentorship / Outreach',
+    desc:'Mentoring FIRST robotics teams at The Innovation Story while designing mechanisms for their robots, and teaching design through free body diagrams, prototypes and full build seasons.',
+    highlights:['40+ students mentored across FTC Teams Matrix, Eureka and Paraducks','Led fabrication and integration of 10+ robots and mechanisms','India’s FGC 2022 team, Gold Medal for International Journey (Geneva)','Teams won an FTC India Championship and Design, Inspire and Autonomous Awards','Taught robotics and FTC basics to school students in Sri Lanka']},
+  {id:17,cat:'mechanism',year:'2023',icon:'⚙️',title:'Cycloidal Drive Gearbox',
+    desc:'FDM 3D-printed cycloidal gearbox giving a 10:1 reduction in a 30 mm thick, 50 mm footprint, built without bearings or rollers and benchmarked against a planetary gearbox. Several lobes share the load at once, which packs a high ratio into a thin stage; removing the rollers trades rolling for sliding contact, so friction and wear of the printed lobes become the limiting factors.',
+    highlights:['10:1 reduction in a single stage','30 mm thick, 50 mm footprint','No bearings or rollers','Hex-profile input and output shafts','FDM 3D printed','Benchmarked against a planetary gearbox']},
+  {id:18,cat:'mechanism',year:'2022',icon:'🔵',title:'3D Printed Slew Bearing',
+    desc:'Custom 3D-printed slew bearing for low-load rotating joints. Angled cylindrical rollers let one compact ring carry both axial and radial loads, replacing a bulky off-the-shelf bearing where the load is light but packaging space is tight.',
+    highlights:['Angled cylindrical rollers','Combined axial and radial load','For low-load rotating joints','FDM 3D printed','Compact alternative to off-the-shelf slew rings']},
+  {id:25,cat:'mechanism',year:'2021',icon:'✊',title:'Self-locking Gripper',
+    desc:'Passive gripper that closes and locks as an object is pushed into it, using torsion springs on the claws and a compression-spring latch, and drops the object when a release trigger is pressed. The grip itself needs no power, so actuation is only needed to release.',
+    highlights:['Passive, unpowered grip','Torsion-spring claws','Compression-spring locking latch','Trigger release','Actuation only needed to release']},
 ];
 
 /* LIGHTBOX */
@@ -909,14 +895,14 @@ function buildCard(p){
 /* RENDER */
 function renderProjects(filter){
   filter=filter||'all';
-  ['all','industrial','competition','mechanism','academic'].forEach(c=>{
+  ['all'].concat(Object.keys(CAT)).forEach(c=>{
     const el=document.getElementById('fc-'+c);
     if(el)el.textContent=c==='all'?PROJECTS.length:PROJECTS.filter(p=>p.cat===c).length;
   });
   const cats=filter==='all'?Object.keys(CAT):[filter];
   document.getElementById('proj-content').innerHTML=cats.map(cat=>{
     const items=PROJECTS.filter(p=>p.cat===cat);
-    return '<div class="cat-block"><div class="cat-hdr"><span class="cat-ico">'+CAT[cat].icon+'</span><span class="cat-ttl">'+CAT[cat].label+'</span><span class="cat-pill">'+items.length+' project'+(items.length!==1?'s':'')+'</span></div><div class="proj-grid">'+items.map(buildCard).join('')+'</div></div>';
+    return '<div class="cat-block"><div class="cat-hdr"><span class="cat-ico">'+CAT[cat].icon+'</span><span class="cat-ttl">'+CAT[cat].label+'</span><span class="cat-pill">'+items.length+' project'+(items.length!==1?'s':'')+'</span></div>'+(items.length?'<div class="proj-grid">'+items.map(buildCard).join('')+'</div>':'<p class="section-sub">'+(CAT[cat].note||'Projects will be added shortly.')+'</p>')+'</div>';
   }).join('');
 }
 
@@ -1021,6 +1007,7 @@ function buildSections(p){
 /* PROJECT DETAIL */
 function showProject(id){
   const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+  const ord=Object.keys(CAT).flatMap(c=>PROJECTS.filter(x=>x.cat===c)),k=ord.indexOf(p),prv=ord[k-1],nxt=ord[k+1];
   document.getElementById('proj-detail-content').innerHTML=
     '<div class="proj-detail-tag">'+CAT[p.cat].icon+' '+CAT[p.cat].label+'</div>'
     +'<h1 class="proj-detail-title">'+p.title+'</h1>'
@@ -1034,8 +1021,8 @@ function showProject(id){
     +buildSections(p)
     +'<div class="proj-nav-row">'
     +'<button class="pnav-btn" onclick="goHome();setTimeout(()=>navToFilter(\''+p.cat+'\'),120)">← Back to '+CAT[p.cat].label+'</button>'
-    +(id>1?'<button class="pnav-btn" onclick="showProject('+(id-1)+')">← Previous</button>':'')
-    +(id<PROJECTS.length?'<button class="pnav-btn primary" onclick="showProject('+(id+1)+')">Next →</button>':'')
+    +(prv?'<button class="pnav-btn" onclick="showProject('+prv.id+')">← Previous</button>':'')
+    +(nxt?'<button class="pnav-btn primary" onclick="showProject('+nxt.id+')">Next →</button>':'')
     +'</div>';
   showPage('project');window.scrollTo(0,0);
   loadGallery(id);

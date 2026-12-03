@@ -457,7 +457,7 @@ footer a{color:var(--accent);text-decoration:none}
               <div class="exp-badge">🏆 FTC India Champions (Mentor)</div>
               <div class="exp-role">FIRST Robotics Mentor &amp; Design Engineer</div>
               <ul class="exp-ul">
-                <li>Designed mechanisms for FRC (2023), FTC (2023, 2024) and FGC (2022) robots.</li>
+                <li>Worked alongside student teams on FRC (2023), FTC (2023, 2024) and FGC (2022) robots, guiding each mechanism from concept to build.</li>
                 <li>Mentored 40+ students across FTC Teams Matrix, Eureka and Paraducks, leading fabrication of 10+ robots and mechanisms.</li>
                 <li>Mentored teams to India Champions, the Design Award and 2nd Place Inspire at the FTC India Championship, and India's FGC 2022 team to a Gold Medal in Geneva.</li>
               </ul>
@@ -699,7 +699,7 @@ const PROJECTS=[
     desc:'Design of a 1-ton underslung EOT crane for moving die-casting moulds and tools around a workshop, completed during a design internship at Minerva Engineering Co. An underslung bridge runs on the bottom flanges of runway beams hung from the building structure, which saves headroom and floor space compared with a top-running crane on columns.',
     highlights:['1-ton capacity','Underslung bridge on the runway beam flanges','Runway, end carriages and bridge girder','Hoist and travel drive mechanisms','Sized for die-casting moulds and tools','Shop floor layout planning']},
   {id:6,cat:'competition',year:'2024',icon:'🦾',title:'FTC 2024 - #20870, #20871, #22985 + other teams',
-    desc:'Mechanism design and mentoring across FTC teams for the 2023–24 season, including Matrix #20870, Eureka #20871 and Paraducks #22985. A passive gripper used thin polycarbonate flexures in place of hinges and springs to hold two misaligned hexagonal pixels, and a 3D-printed plunger released them one at a time with a single servo. Repeated cycling caused fatigue softening in the printed flexures, so the design was revised for cyclic endurance rather than first-cycle performance.',
+    desc:'Worked with the students of FTC teams Matrix #20870, Eureka #20871 and Paraducks #22985 through the 2023–24 season, shaping the concepts and design decisions behind their mechanisms. A passive gripper used thin polycarbonate flexures in place of hinges and springs to hold two misaligned hexagonal pixels, and a 3D-printed plunger released them one at a time with a single servo. Repeated cycling caused fatigue softening in the printed flexures, so the design was revised for cyclic endurance rather than first-cycle performance.',
     highlights:['Eureka #20871 India Champions (Winning Alliance Captain), Worlds qualifier','Paraducks #22985 Design Award, India Championship','Compliant intake tolerant of misaligned pixels','Single-servo, one-at-a-time release','Print orientation changed and flexures replaced on a schedule']},
   /* FTC 2023 (project 7) image names. Overview gallery uses p3_a.jpg, p3_b.jpg ... automatically.
      Design Breakdown images: p3_drive_top, p3_drive_cad, p3_odometry_pod, p3_lift_robot, p3_lift_drum,
@@ -707,7 +707,7 @@ const PROJECTS=[
      p3_slider_wrist, p3_wrist_closeup, p3_gripper_cad, p3_gripper_fea, p3_gripper_photo, p3_gripper_field (.jpg) */
   {id:7,cat:'competition',year:'2023',icon:'🦾',title:'FTC 2023 - #20870, #20871, #22985 + other teams',
     sectionsTitle:'20870 FTC Matrix Design Breakdown',
-    desc:'Full competition robot designed for FIRST Tech Challenge 2023 to autonomously pick cones and place them at field locations. A compact, low-CG mecanum drivetrain, a 135.5:1 turret, a rope-and-drum lift and a lightweight gripper & extension let the robot lift, pivot and place cones independently of its heading - built around a 6-second autonomous cycle.',
+    desc:'Competition robot for FIRST Tech Challenge 2023, built with the students of Matrix #20870, with the subsystem concepts and design trade-offs guided through the season. It autonomously picks cones and places them at field locations. A compact, low-CG mecanum drivetrain, a 135.5:1 turret, a rope-and-drum lift and a lightweight gripper & extension let the robot lift, pivot and place cones independently of its heading - built around a 6-second autonomous cycle.',
     highlights:['Matrix #20870 2nd Place Inspire Award, India Championship','Mecanum holonomic drive','3 sprung odometry pods (X, Y, θ)','Turret - 135.5:1 reduction','Rope-and-drum lift, 35in height','~1.5 kg gripper & extension','Outtake structure under 200 g','6 s autonomous cycle time','FEA-checked (Von Mises & deflection)'],
     sections:[
       {title:'Drivetrain & Odometry',
@@ -745,7 +745,7 @@ const PROJECTS=[
        imgs:[['p3_slider_wrist.jpg','Slider and wrist on the robot'],['p3_wrist_closeup.jpg','Wrist joint close-up'],['p3_gripper_cad.jpg','Gripper & extension CAD'],['p3_gripper_fea.jpg','Von Mises stress / deflection FEA'],['p3_gripper_photo.jpg','Gripper on the robot'],['p3_gripper_field.jpg','On the field with cones']]},
     ]},
   {id:8,cat:'competition',year:'2023',icon:'🤖',title:'FRC 2023 - #8570, #7539',
-    desc:'Mechanism design for FRC teams Binary-Bolts #8570 and Elev8 #7539, whose robot picked compliant cones and cubes and scored them on the grid. Swerve modules steer each wheel independently, so the robot can translate and rotate at the same time, and an active compliant-wheel intake absorbs the variation in cone shape and orientation.',
+    desc:'Worked with the students of FRC teams Binary-Bolts #8570 and Elev8 #7539, guiding the design of a robot that picked compliant cones and cubes and scored them on the grid. Swerve modules steer each wheel independently, so the robot can translate and rotate at the same time, and an active compliant-wheel intake absorbs the variation in cone shape and orientation.',
     highlights:['Both teams won Autonomous Awards at US Regionals','Swerve drive with independent steering per module','Falcon 500 motors (6300 RPM, 4.69 Nm stall torque)','Variable planetary gearboxes to tune speed and torque','Compliant-wheel intake for cones and cubes at different heights']},
   {id:9,cat:'competition',year:'2022',icon:'🏆',title:'Robocon 2022 - R1 & R2 Robots',
     desc:'Two robots for DD Robocon 2022 with Team KJSCE Robocon, which finished All India Rank 6 of 50. Both used three-wheel holonomic drivetrains, since three contact points always stay on the floor where a rigid four-wheel base can lift a wheel. R2’s Lagori lift carried a counterweight matched to the carriage plus half the average Lagori, so the motor needed similar torque lifting loaded and descending empty.',
@@ -769,7 +769,7 @@ const PROJECTS=[
     desc:'Self-built quadcopter to understand how a drone flies and is controlled. The flight controller mixes roll, pitch, yaw and throttle commands into separate PWM signals for each motor, and high-frequency motor vibration saturated the IMU, so soft mounts were added as a mechanical low-pass filter.',
     highlights:['KK 2.1.5 flight controller','2212 1000 kV BLDC motors','X-configuration frame','Motor mixing into per-motor PWM','Soft IMU mounts as a mechanical vibration filter']},
   {id:32,cat:'outreach',year:'2023-2024',icon:'🤝',title:'Mentorship / Outreach',
-    desc:'Mentoring FIRST robotics teams at The Innovation Story while designing mechanisms for their robots, and teaching design through free body diagrams, prototypes and full build seasons.',
+    desc:'Mentoring FIRST robotics teams at The Innovation Story, working alongside students as they built their robots and leading the design thinking behind each mechanism through free body diagrams, prototypes and full build seasons.',
     highlights:['40+ students mentored across FTC Teams Matrix, Eureka and Paraducks','Led fabrication and integration of 10+ robots and mechanisms','India’s FGC 2022 team, Gold Medal for International Journey (Geneva)','Teams won an FTC India Championship and Design, Inspire and Autonomous Awards','Taught robotics and FTC basics to school students in Sri Lanka']},
   {id:17,cat:'mechanism',year:'2023',icon:'⚙️',title:'Cycloidal Drive Gearbox',
     desc:'FDM 3D-printed cycloidal gearbox giving a 10:1 reduction in a 30 mm thick, 50 mm footprint, built without bearings or rollers and benchmarked against a planetary gearbox. Several lobes share the load at once, which packs a high ratio into a thin stage; removing the rollers trades rolling for sliding contact, so friction and wear of the printed lobes become the limiting factors.',

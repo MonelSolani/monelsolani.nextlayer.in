@@ -648,13 +648,13 @@ const IMGS={
      ],
 */
 const VIDS={
-  1:[{ type: 'youtube', id: 'BmOmpcwQXQM', label: 'Autonomous Pallet Truck' }],
+  1:[{ type: 'youtube', id: 'BmOmpcwQXQM', label: 'Autonomous Robotic Forklift' }],   // FlowT 1000
   6:[{ type: 'local', src: 'videos/ftc2024_a.mp4', label: 'Match with me as drive coach for #20870, with #20871 as alliance partner, against #22985 & #20872' },
      { type: 'local', src: 'videos/ftc2024_b.mp4', label: 'Custom FTC swerve drive testing for #20871' },
      { type: 'local', src: 'videos/ftc2024_c.mp4', label: 'Custom FTC swerve drive single module testing for #20871' },
      { type: 'local', src: 'videos/ftc2024_d.mp4', label: 'Robot hanging testing for #22985' }],   // FTC 2024
   2:[{ type: 'youtube', id: 'XvHbO0gZETc', label: 'Assembly Line Robot' }],   // Zippy Line
-  3:[{ type: 'youtube', id: 'hpgkatGEzFo', label: 'Autonomous Forklift' }],  // FlowT 1515 & 1530
+  3:[{ type: 'youtube', id: 'hpgkatGEzFo', label: 'Autonomous Robotic Forklift' }],  // FlowT 1515 & 1530
   7:[{ type: 'local', src: 'videos/p3_20870%20%26%2020871.mp4', label: 'Matrix #20870 & Eureka #20871' },
      { type: 'local', src: 'videos/p3_Auto-High%20Pole.mp4', label: 'Autonomous, high pole' }],   // FTC 2023 (existing file names)
   9:[{ type: 'youtube', id: 'uBVpHEbIQ7s', label: 'Robocon 2022' }],
@@ -697,9 +697,9 @@ const PROJECTS=[
     desc:'Pallet-handling forklift AMRs for ground-to-ground and ground-to-rack transfers with 1 to 1.5 t payloads, designed from scratch and deployed at customer sites. Lifting a load to rack height raises the combined centre of mass, so tip-over stability under acceleration and braking bounds the design as much as structural strength does.',
     highlights:['Ground-to-ground and ground-to-rack variants','1 to 1.5 t payload range','Stability analysis for raised loads','GD&T (ASME Y14.5) drawings, BOMs and ISO compliance','Prototype builds and validation testing','Deployed at customer sites, running in fleets through full shifts']},
   {id:4,cat:'industrial',year:'2026',icon:'🦿',title:'Advanced Robotic Systems - Trakr & Elixis-W',
-    desc:'Mechanical design with Addverb’s advanced robotics team on end-effectors and legs for humanoid and quadruped robots. Unlike wheeled AMRs, these robots make and break contact with objects and terrain continuously, so compliance and mass distribution matter as much as stiffness.',
+    desc:'Worked on end-effectors for a wheeled humanoid and legs for a quadruped robot. A leg accelerates and stops on every stride, so mass placed far from the hip adds inertia the actuators must fight and raises the impact load at touchdown. That pushes heavy components toward the body and keeps the lower leg light and stiff. An end-effector faces the same trade-off at the end of an arm, where its mass counts directly against payload and slows the arm’s response, yet the hand still has to tolerate contact and misalignment.',
     highlights:['End-effector design','Leg mechanisms for legged robots','Humanoid and quadruped platforms','From wheeled AMRs to legged robots']},
-  {id:5,cat:'industrial',year:'2021',icon:'🏗️',title:'Industrial EOT Overhead Crane',
+  {id:5,cat:'industrial',year:'2021',icon:'🏗️',title:'Overhead Under Slung EOT Crane 1T',
     desc:'Design of a 1-ton underslung EOT crane for moving die-casting moulds and tools around a workshop, completed during a design internship at Minerva Engineering Co. An underslung bridge runs on the bottom flanges of runway beams hung from the building structure, which saves headroom and floor space compared with a top-running crane on columns.',
     highlights:['1-ton capacity','Underslung bridge on the runway beam flanges','Runway, end carriages and bridge girder','Hoist and travel drive mechanisms','Sized for die-casting moulds and tools','Shop floor layout planning']},
   {id:6,cat:'competition',year:'2024',icon:'🦾',title:'FTC 2024 - #20870, #20871, #22985 + other teams',

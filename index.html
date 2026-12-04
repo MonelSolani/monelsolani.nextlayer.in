@@ -652,11 +652,13 @@ const VIDS={
   6:[{ type: 'local', src: 'videos/ftc2024_a.mp4', label: 'Match with me as drive coach for #20870, with #20871 as alliance partner, against #22985 & #20872' },
      { type: 'local', src: 'videos/ftc2024_b.mp4', label: 'Custom FTC swerve drive testing for #20871' },
      { type: 'local', src: 'videos/ftc2024_c.mp4', label: 'Custom FTC swerve drive single module testing for #20871' },
-     { type: 'local', src: 'videos/ftc2024_d.mp4', label: 'Robot hanging testing for #22985' }],   // FTC 2024
+     { type: 'local', src: 'videos/ftc2024_d.mp4', label: 'Robot hanging testing for #22985' },
+     { type: 'youtube', id: 'g-r8KEf7-nY', start: 307, end: 480, label: '2024 FIRST Championship Ochoa Division - Semi 2 Match 1, #20871' }],   // FTC 2024
   2:[{ type: 'youtube', id: 'XvHbO0gZETc', label: 'Assembly Line Robot' }],   // Zippy Line
   3:[{ type: 'youtube', id: 'hpgkatGEzFo', label: 'Autonomous Robotic Forklift' }],  // FlowT 1515 & 1530
   7:[{ type: 'local', src: 'videos/p3_20870%20%26%2020871.mp4', label: 'Matrix #20870 & Eureka #20871' },
-     { type: 'local', src: 'videos/p3_Auto-High%20Pole.mp4', label: 'Autonomous, high pole' }],   // FTC 2023 (existing file names)
+     { type: 'local', src: 'videos/p3_Auto-High%20Pole.mp4', label: 'Autonomous, high pole' },
+     { type: 'youtube', id: 'H5Bk98TAq8E', label: 'APOC Finals FTC 2023 (#22985 & #20870 vs #20871 & #12993)' }],   // FTC 2023 (existing file names)
   8:[{ type: 'youtube', id: 'AMECq4R1ApM', label: 'Match Video for #7539' },
      { type: 'youtube', id: 'dCQqx-gm23I', label: 'Match Video for #8570' }],   // FRC 2023
   9:[{ type: 'youtube', id: 'uBVpHEbIQ7s', label: 'Robocon 2022' }],
@@ -851,7 +853,8 @@ function vidTile(inner,label){        // a label shows as the video's name under
   return label?'<figure class="gfig">'+w+'<figcaption>'+label+'</figcaption></figure>':w;
 }
 function ytTile(v){
-  return vidTile('<iframe loading="lazy" src="https://www.youtube.com/embed/'+v.id+'?rel=0" '
+  const t=(v.start?'&start='+v.start:'')+(v.end?'&end='+v.end:'');   // optional start / end time in seconds
+  return vidTile('<iframe loading="lazy" src="https://www.youtube.com/embed/'+v.id+'?rel=0'+t+'" '
     +'title="'+(v.label||'Video')+'" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>',v.label);
 }
 function localTile(src,label){return vidTile('<video controls preload="metadata" src="'+src+'"></video>',label);}
